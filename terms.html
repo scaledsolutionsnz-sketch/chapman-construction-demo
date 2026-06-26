@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms &amp; Conditions | Chapman Construction</title>
+<meta name="description" content="Terms and conditions for the Chapman Construction website.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23bf612c'/><text x='50' y='70' font-size='58' font-family='Georgia,serif' fill='white' text-anchor='middle'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav scrolled" id="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="mark">C</span> Chapman Construction</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="tel:+64276329103" class="nav-cta">📞 027 632 9103</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow light">Legal</span>
+    <h1>Terms &amp; Conditions</h1>
+    <p>Last updated June 2026</p>
+  </div>
+</section>
+
+<div class="prose">
+  <p>These terms and conditions govern your use of the Chapman Construction website. By using this website, you accept these terms in full. This is placeholder content for the demo and should be reviewed by Chapman Construction before going live.</p>
+
+  <h2>1. About us</h2>
+  <p>This website is operated by Chapman Construction, a building firm based in Gabriels Gully, Central Otago. Throughout these terms, "we", "us" and "our" refer to Chapman Construction.</p>
+
+  <h2>2. Use of this website</h2>
+  <p>You may use this website for lawful purposes only. You agree not to use it in any way that causes, or may cause, damage to the website or impairment of its availability, or in any way which is unlawful, fraudulent or harmful.</p>
+
+  <h2>3. Quotes and enquiries</h2>
+  <p>Any quote requested through this website is an enquiry only and does not form a binding contract. Pricing, scope and timeframes are confirmed in a separate written quote following a site discussion. All building work is subject to a formal agreement entered into directly with Chapman Construction.</p>
+
+  <h2>4. Intellectual property</h2>
+  <p>Unless otherwise stated, we own the intellectual property rights in the website and its content. You may view and print pages for your own personal use, subject to the restrictions below.</p>
+
+  <h2>5. Limitation of liability</h2>
+  <p>The information on this website is provided in good faith and for general information only. We make no representations or warranties of any kind about the completeness or accuracy of the information. To the extent permitted by law, we exclude liability for any loss arising from use of this website.</p>
+
+  <h2>6. Consumer rights</h2>
+  <p>Nothing in these terms limits your rights under the Consumer Guarantees Act 1993 or the Fair Trading Act 1986 where they apply.</p>
+
+  <h2>7. Changes to these terms</h2>
+  <p>We may revise these terms from time to time. Revised terms will apply from the date they are published on this website.</p>
+
+  <h2>8. Contact</h2>
+  <p>Questions about these terms can be directed to <a href="mailto:chapmanbuild@hotmail.co.nz" style="color:var(--accent-deep);font-weight:700;">chapmanbuild@hotmail.co.nz</a> or 027 632 9103.</p>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© <span id="year"></span> Chapman Construction · Gabriels Gully, Central Otago</span>
+      <span><a href="terms.html">Terms &amp; Conditions</a> · <a href="privacy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('navToggle'), links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Feedback | Chapman Construction</title>
+<meta name="description" content="Share your feedback privately with Chapman Construction so we can put things right.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23bf612c'/><text x='50' y='70' font-size='58' font-family='Georgia,serif' fill='white' text-anchor='middle'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav scrolled" id="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="mark">C</span> Chapman Construction</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="tel:+64276329103" class="nav-cta">📞 027 632 9103</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow light">Private feedback</span>
+    <h1>Tell us what went wrong</h1>
+    <p>This goes straight to Sam — not online. We'd genuinely like the chance to put it right.</p>
+  </div>
+</section>
+
+<section class="section band-light">
+  <div class="wrap" style="max-width:620px;">
+    <div class="form-card" id="formCard">
+      <h3>Your feedback</h3>
+      <p class="fc-sub">Thanks for being honest. We read every message.</p>
+      <form action="https://formsubmit.co/chapmanbuild@hotmail.co.nz" method="POST" id="fbForm">
+        <input type="hidden" name="_subject" value="Private feedback — Chapman Construction website">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <div class="field-row">
+          <div class="field"><label for="name">Your name</label><input id="name" type="text" name="name" placeholder="First and last name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" placeholder="you@email.co.nz" required></div>
+        </div>
+        <div class="field">
+          <label for="rating">Your rating</label>
+          <input id="rating" type="text" name="rating" readonly>
+        </div>
+        <div class="field"><label for="feedback">What happened?</label><textarea id="feedback" name="feedback" placeholder="Tell us what let you down and how we can make it right." required></textarea></div>
+        <button type="submit" class="btn btn-primary">Send feedback →</button>
+      </form>
+    </div>
+
+    <div class="success-state" id="successState">
+      <div class="success-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div>
+      <h2>Thank you</h2>
+      <p class="lead" style="margin:10px auto 24px;">Your feedback has been sent straight to Sam. We'll be in touch to make it right.</p>
+      <a href="index.html" class="btn btn-dark">Back to home</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© <span id="year"></span> Chapman Construction · Gabriels Gully, Central Otago</span>
+      <span><a href="terms.html">Terms &amp; Conditions</a> · <a href="privacy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('navToggle'), links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  // pre-fill rating from URL
+  const params = new URLSearchParams(window.location.search);
+  const rating = params.get('rating');
+  const ratingField = document.getElementById('rating');
+  if (rating && ['1','2','3','4','5'].includes(rating)) {
+    ratingField.value = rating + ' / 5  ' + '★'.repeat(+rating);
+  } else {
+    ratingField.value = 'Not specified';
+  }
+  // AJAX submit to FormSubmit then show success state
+  const form = document.getElementById('fbForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    fetch('https://formsubmit.co/ajax/chapmanbuild@hotmail.co.nz', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: data
+    }).then(() => {
+      document.getElementById('formCard').style.display = 'none';
+      document.getElementById('successState').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }).catch(() => {
+      // fall back to normal submit
+      form.removeEventListener('submit', () => {});
+      form.submit();
+    });
+  });
+</script>
+</body>
+</html>

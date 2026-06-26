@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leave a Review | Chapman Construction</title>
+<meta name="description" content="Tell us how Chapman Construction did. Rate your experience and leave a review.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23bf612c'/><text x='50' y='70' font-size='58' font-family='Georgia,serif' fill='white' text-anchor='middle'>C</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav scrolled" id="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="mark">C</span> Chapman Construction</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="tel:+64276329103" class="nav-cta">📞 027 632 9103</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow light">Your feedback</span>
+    <h1>How did we do?</h1>
+    <p>Tap a star to rate your experience with Chapman Construction.</p>
+  </div>
+</section>
+
+<section class="section band-light">
+  <div class="wrap review-box">
+    <h2 style="font-size:1.8rem;">Rate your experience</h2>
+    <div class="star-row" id="stars">
+      <button class="star-btn" data-v="1" aria-label="1 star">★</button>
+      <button class="star-btn" data-v="2" aria-label="2 stars">★</button>
+      <button class="star-btn" data-v="3" aria-label="3 stars">★</button>
+      <button class="star-btn" data-v="4" aria-label="4 stars">★</button>
+      <button class="star-btn" data-v="5" aria-label="5 stars">★</button>
+    </div>
+    <p class="review-note">5 stars takes you to Google · 1–3 stars sends private feedback straight to Sam.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© <span id="year"></span> Chapman Construction · Gabriels Gully, Central Otago</span>
+      <span><a href="terms.html">Terms &amp; Conditions</a> · <a href="privacy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('navToggle'), links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  // Google review link — replace PLACEHOLDER with the real g.page link once known
+  const GOOGLE_REVIEW_URL = "https://g.page/r/PLACEHOLDER/review";
+  const btns = document.querySelectorAll('.star-btn');
+  btns.forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      const v = +btn.dataset.v;
+      btns.forEach(b => b.classList.toggle('lit', +b.dataset.v <= v));
+    });
+    btn.addEventListener('mouseleave', () => btns.forEach(b => b.classList.remove('lit')));
+    btn.addEventListener('click', () => {
+      const v = +btn.dataset.v;
+      if (v >= 4) { window.location.href = GOOGLE_REVIEW_URL; }
+      else { window.location.href = 'private.html?rating=' + v; }
+    });
+  });
+</script>
+</body>
+</html>
